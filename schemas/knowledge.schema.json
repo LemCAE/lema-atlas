@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "course", "chapter", "type", "source", "prerequisites", "related", "tags", "status", "updated_at"],
+  "properties": {
+    "id": { "$ref": "#/definitions/id" },
+    "title": { "$ref": "#/definitions/text" },
+    "course": { "$ref": "#/definitions/id" },
+    "chapter": { "$ref": "#/definitions/text" },
+    "section": { "$ref": "#/definitions/text" },
+    "order": { "type": "integer", "minimum": 0 },
+    "type": { "enum": ["concept", "definition", "theorem", "formula", "method", "example", "exercise", "vocabulary", "paper", "experiment", "dataset"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "locator", "kind"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "title": { "$ref": "#/definitions/text" },
+        "locator": { "$ref": "#/definitions/text" },
+        "kind": { "enum": ["material", "original"] },
+        "format": { "enum": ["pdf", "pptx", "docx", "md", "txt"] },
+        "version": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "units": { "type": "array", "uniqueItems": true, "minItems": 1, "items": { "type": "integer", "minimum": 1 } }
+      }
+    },
+    "prerequisites": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/id" } },
+    "related": {
+      "type": "array", "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "type"],
+        "properties": {
+          "id": { "$ref": "#/definitions/id" },
+          "type": { "enum": ["derives_from", "applies_to", "contrasts_with", "related_to"] }
+        }
+      }
+    },
+    "tags": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
+    "status": { "enum": ["draft", "review", "verified"] },
+    "updated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "publication": { "enum": ["approved"] },
+    "summary": { "$ref": "#/definitions/text" },
+    "recall": {
+      "type": "object", "additionalProperties": false, "required": ["prompt", "answer"],
+      "properties": { "prompt": { "$ref": "#/definitions/text" }, "answer": { "$ref": "#/definitions/text" } }
+    },
+    "quiz": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["prompt", "choices", "answer", "explanation"],
+        "properties": {
+          "prompt": { "$ref": "#/definitions/text" },
+          "choices": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
+          "answer": { "type": "integer", "minimum": 0 },
+          "explanation": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "details": {
+      "type": "object", "propertyNames": { "$ref": "#/definitions/id" }, "additionalProperties": { "$ref": "#/definitions/text" }
+    }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "text": { "type": "string", "pattern": "\\S" }
+  }
+}

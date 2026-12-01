@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ode", "title": "常微分方程", "en": "Ordinary Differential Equations", "icon": "function", "color": "blue",
+    "description": "从方程的形式出发，识别类型、选择解法并解释解。",
+    "fields": { "equation-type": "方程类型", "criterion": "判别条件", "method": "求解方法", "general-solution": "通解", "transformation": "典型变形", "method-choice": "方法选择" }
+  },
+  {
+    "id": "mechanics", "title": "理论力学", "en": "Engineering Mechanics", "icon": "compass", "color": "green",
+    "description": "从受力和运动出发，掌握模型、公式及其适用条件。",
+    "fields": { "meaning": "物理意义", "formula": "公式", "conditions": "适用条件", "method": "解题方法", "pitfall": "易错点", "problem-type": "题型关联" }
+  },
+  {
+    "id": "cet6", "title": "CET-6", "en": "College English Test", "icon": "language", "color": "sand",
+    "description": "整理词汇、搭配与表达，在阅读、翻译和写作中复用。",
+    "fields": { "vocabulary": "词汇", "collocation": "搭配", "example": "例句", "synonym": "同义表达", "translation-error": "翻译错误", "writing-structure": "写作结构" }
+  },
+  {
+    "id": "acoustics", "title": "声学超材料", "en": "Acoustic Metamaterials", "icon": "wave", "color": "violet",
+    "description": "把理论模型、几何参数、论文与自己的实验记录关联起来。",
+    "fields": { "model": "理论模型", "geometry": "几何参数", "meaning": "物理意义", "sensitivity": "敏感性", "objective": "目标函数", "experiment": "实验", "data": "数据", "optimization": "优化算法", "paper": "论文" }
+  }
+]
